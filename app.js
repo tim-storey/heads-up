@@ -1,5 +1,5 @@
 import { DECKS } from './words.js';
-import { pose, gesture, isUpright } from './tilt.js';
+import { pose, poseFromGravity, gesture, isUpright } from './tilt.js';
 
 const $ = id => document.getElementById(id);
 const app = $('app'), stage = $('stage'), big = $('big'), small = $('small');
@@ -82,7 +82,7 @@ function deckView(id) {
     h('h1', {}, d.name),
     h('p', {}, count(d.words.length)),
     choice('Round length', 'secs', [[30, '30s'], [60, '60s'], [90, '90s'], [120, '2 min']]),
-    choice('Controls', 'mode', [['tilt', 'Tilt phone'], ['tap', 'Tap buttons']]),
+    choice('Controls', 'mode', [['tilt', 'Tilt'], ['tap', 'Tap buttons']]),
     h('p', {}, 'Got it? Tilt the screen toward the floor. Pass? Tilt it toward the ceiling. Then bring it back upright for the next word.'),
     h('button', { className: 'main', onclick: () => startRound(d) }, 'Start round'),
     ...(id === 'mix' ? [] : [h('button', { className: 'sub', onclick: () => editor(id) }, d.custom ? 'Edit category' : 'Add your own words')]),
@@ -177,10 +177,16 @@ let lock;
 async function keepAwake() { try { lock = await navigator.wakeLock?.request('screen'); if (!round) letSleep(); } catch {} }
 function letSleep() { lock?.release().catch(() => {}); lock = null; }
 
+// Tablets like the Surface are landscape by design, so they never need the sideways handling phones do.
+function wideDevice() {
+  const o = screen.orientation;
+  return !!o && o.type.startsWith('landscape') === (o.angle % 180 === 0);
+}
+
 let turn = 90;
 function layout() {
   if (stage.hidden) return;
-  const w = innerWidth, ht = innerHeight, tall = ht > w;
+  const w = innerWidth, ht = innerHeight, tall = ht > w && !wideDevice();
   stage.style.width = (tall ? ht : w) + 'px';
   stage.style.height = (tall ? w : ht) + 'px';
   stage.style.transform = `translate(-50%, -50%) rotate(${tall ? turn : 0}deg)`;
@@ -227,11 +233,15 @@ async function startRound(deck) {
   stage.hidden = false;
   $('taps').hidden = true;
   $('clock').textContent = $('score').textContent = '';
-  face('', 'Phone on your forehead', tilt ? 'Screen facing your friends. It starts when you hold still.' : 'Tap the screen to start.');
+  r.wide = wideDevice();
+  if (r.wide) face('', 'Ready?', tilt ? 'Tap the screen, then hold it to your forehead, facing your friends.' : 'Tap the screen to start.');
+  else face('', 'Phone on your forehead', tilt ? 'Screen facing your friends. It starts when you hold still.' : 'Tap the screen to start.');
   layout();
   if (tilt) {
     addEventListener('deviceorientation', onTilt);
-    later(r, 1500, () => { if (!r.sensed) useTaps(r); });
+    // iOS always reports angles, and its raw data has the opposite sign, so skip it there.
+    if (!DeviceOrientationEvent.requestPermission) addEventListener('devicemotion', onMotion);
+    later(r, 2000, () => { if (!r.sensed && !r.wide) useTaps(r); });
   } else if (save.mode === 'tilt') useTaps(r);
 }
 
@@ -246,19 +256,44 @@ function later(r, ms, fn) { r.timers.push(setTimeout(() => { if (round === r) fn
 function onTilt(e) {
   const r = round;
   if (!r || e.beta == null || e.gamma == null) return;
+  r.angles = true;
+  moved(r, pose(e.beta, e.gamma));
+}
+
+function onMotion(e) {
+  const r = round, g = e.accelerationIncludingGravity;
+  if (!r || r.angles || !g || g.x == null || g.y == null || g.z == null) return;
+  const p = poseFromGravity(g);
+  if (p) moved(r, p);
+}
+
+function moved(r, p) {
   r.sensed = true;
-  if (!r.tilt) return;
-  const p = pose(e.beta, e.gamma);
+  // Some sensors stay silent until the device moves, so a late first reading turns tilt back on.
+  if (!r.tilt) {
+    r.tilt = true;
+    $('taps').hidden = true;
+    if (r.phase === 'place') small.textContent = 'Screen facing your friends. It starts when you hold still.';
+    fit();
+  }
+  r.pose = p;
   if (Math.abs(p.side) > .5) {
     const next = p.side > 0 ? 90 : -90;
     if (next !== turn) { turn = next; layout(); }
   }
-  if (r.phase === 'place') {
+  if (r.phase === 'place' && !r.wide) {
     if (isUpright(p.face) && Math.abs(p.side) > .75) {
       r.since ||= Date.now();
       if (Date.now() - r.since > 800) countdown(r);
     } else r.since = 0;
-  } else if (r.phase === 'word') {
+  } else step(r);
+}
+
+// Also run on the clock, because some browsers go quiet while the device is still.
+function step(r) {
+  const p = r.pose;
+  if (!r.tilt || !p) return;
+  if (r.phase === 'word') {
     const g = gesture(p.face);
     if (g) answer(r, g === 'right');
   } else if (r.phase === 'flash' && isUpright(p.face) && Date.now() - r.since > 500) nextWord(r);
@@ -266,13 +301,18 @@ function onTilt(e) {
 
 function countdown(r) {
   r.phase = 'count';
-  [3, 2, 1].forEach((n, i) => later(r, i * 1000, () => { face('', String(n)); sounds.tick(); }));
-  later(r, 3000, () => {
+  const from = r.wide && r.tilt ? 5 : 3; // a tablet takes longer to lift
+  Array.from({ length: from }, (_, i) => from - i).forEach((n, i) => later(r, i * 1000, () => { face('', String(n)); sounds.tick(); }));
+  later(r, from * 1000, () => {
     r.ends = Date.now() + save.secs * 1000;
+    if (r.tilt && !r.sensed) useTaps(r);
     $('taps').hidden = r.tilt;
     sounds.go();
-    nextWord(r); clock(r);
-    r.ticker = setInterval(() => clock(r), 100);
+    // If it isn't upright yet, wait, so the first word isn't scored by accident.
+    if (r.tilt && r.pose && !isUpright(r.pose.face)) { r.phase = 'flash'; r.since = 0; face('', 'Hold it upright'); }
+    else nextWord(r);
+    clock(r);
+    r.ticker = setInterval(() => { clock(r); step(r); }, 100);
   });
 }
 
@@ -316,6 +356,7 @@ function close(r) {
   if (round !== r) return;
   clearInterval(r.ticker); r.timers.forEach(clearTimeout);
   removeEventListener('deviceorientation', onTilt);
+  removeEventListener('devicemotion', onMotion);
   round = null; letSleep();
   stage.hidden = true; document.body.className = '';
   results(r.deck, r.log);

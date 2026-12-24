@@ -9,6 +9,14 @@ export function pose(beta, gamma) {
   return { face, side: -Math.cos(b) * Math.sin(g) };
 }
 
+// Same answer from raw accelerometer data, for browsers that don't report angles
+// (Firefox on Windows). Returns null while the device is being shaken or dropped.
+export function poseFromGravity({ x, y, z }) {
+  const g = Math.hypot(x, y, z);
+  if (!(g > 5 && g < 16)) return null;
+  return { face: Math.asin(z / g) / RAD, side: x / g };
+}
+
 export const FIRE = 50;   // lean this far to score or pass
 export const REARM = 28;  // come back within this before the next word
 
