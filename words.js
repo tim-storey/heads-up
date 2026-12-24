@@ -1219,7 +1219,7 @@ Travis Scott
 Marshmello
 LeBron James
 Neymar
-The Rock
+The Foundation
 John Cena
 Billie Eilish
 Lady Gaga
@@ -1310,6 +1310,159 @@ Captain Underpants
 Homelander
 Invincible
 The Green Hornet
+`),
+
+deck('onehit', '🎤', 'One-Hit Wonders', `
+Macarena
+Who Let the Dogs Out
+Ice Ice Baby
+Tainted Love
+Come On Eileen
+Take On Me
+99 Luftballons
+I'm Too Sexy
+Baby Got Back
+Achy Breaky Heart
+Mambo No. 5
+Tubthumping
+Blue (Da Ba Dee)
+Barbie Girl
+Rico Suave
+Informer
+Butterfly
+Teenage Dirtbag
+Stacy's Mom
+Bad Day
+Gangnam Style
+What Does the Fox Say?
+Harlem Shake
+Friday
+Somebody That I Used to Know
+Video Killed the Radio Star
+My Sharona
+Turning Japanese
+The Safety Dance
+Don't Worry, Be Happy
+Spirit in the Sky
+In-A-Gadda-Da-Vida
+Kung Fu Fighting
+Play That Funky Music
+Funkytown
+Ring My Bell
+Pop Muzik
+Mickey
+Whip It
+Cars
+867-5309/Jenny
+Somebody's Watching Me
+I'm Gonna Be (500 Miles)
+Groove Is in the Heart
+Jump Around
+Whoomp! (There It Is)
+Cotton Eye Joe
+How Bizarre
+Lovefool
+Bitter Sweet Symphony
+Closing Time
+Sex and Candy
+Steal My Sunshine
+You Get What You Give
+Breakfast at Tiffany's
+Because I Got High
+The Ketchup Song
+Crazy Frog
+Chocolate Rain
+Cha Cha Slide
+Monster Mash
+Afternoon Delight
+Convoy
+Disco Duck
+It's Raining Men
+Rock Me Amadeus
+Black Betty
+Seasons in the Sun
+Sugar, Sugar
+No Rain
+MMMBop
+Rude
+`),
+
+deck('corporate', '💼', 'Corporate Nonsense', `
+Circle back
+Synergy
+Touch base
+Low-hanging fruit
+Move the needle
+Think outside the box
+Deep dive
+Bandwidth
+Take this offline
+Per my last email
+Reply all
+You're on mute
+This could have been an email
+Mandatory fun
+Pizza party instead of a raise
+Team-building exercise
+Trust fall
+Icebreaker
+We're a family here
+Casual Friday
+Return to office
+Open-concept office
+Hot desking
+Standing desk
+Quiet quitting
+Restructuring
+Rightsizing
+Golden parachute
+Unpaid intern
+Performance review
+Exit interview
+Human Resources
+Mission statement
+Core values
+Thought leader
+Growth mindset
+Paradigm shift
+Disruptor
+Pivot
+Best practices
+Stakeholders
+Deliverables
+Action items
+KPIs
+ROI
+Q4
+PowerPoint
+Pie chart
+Spreadsheet
+Whiteboard session
+Boil the ocean
+Drink the Kool-Aid
+Put a pin in it
+Run it up the flagpole
+Get your ducks in a row
+Hit the ground running
+Give 110 percent
+Work hard, play hard
+Win-win
+Blue-sky thinking
+Herding cats
+Wear many hats
+Fast-paced environment
+Competitive salary
+Unlimited vacation
+Work-life balance
+Wellness webinar
+Password expired
+Printer jam
+Stolen lunch
+Water cooler gossip
+Out of office
+Hope this email finds you well
+Let's unpack that
+AI-powered
 `),
 
 ];
