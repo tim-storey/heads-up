@@ -20,7 +20,7 @@ function allDecks() {
     ...save.decks.map(d => ({ ...d, custom: true })),
     ...DECKS.map(d => ({ ...d, words: uniq([...d.words, ...(save.extras[d.id] || [])]) })),
   ];
-  return [...decks, { id: 'mix', emoji: '🎲', name: 'Mix of Everything', words: uniq(decks.flatMap(d => d.words)) }];
+  return [...decks, { id: 'mix', emoji: '🎲', name: 'Mix of Everything', words: uniq(decks.filter(d => !d.notInMix).flatMap(d => d.words)) }];
 }
 const findDeck = id => allDecks().find(d => d.id === id);
 

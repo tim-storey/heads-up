@@ -878,4 +878,438 @@ Pinky and the Brain
 Sonic the Hedgehog
 `),
 
+deck('apps', '📱', 'Phone Apps', `
+Instagram
+TikTok
+Snapchat
+Facebook
+Messenger
+WhatsApp
+YouTube
+Netflix
+Spotify
+Discord
+Reddit
+Pinterest
+LinkedIn
+Tinder
+Bumble
+Hinge
+BeReal
+Threads
+Twitch
+Telegram
+Zoom
+FaceTime
+Google Maps
+Waze
+Uber
+Uber Eats
+DoorDash
+SkipTheDishes
+Airbnb
+Shazam
+Duolingo
+Strava
+Calm
+ChatGPT
+Siri
+Venmo
+PayPal
+Apple Pay
+Amazon
+eBay
+Etsy
+Temu
+Kijiji
+Yelp
+Candy Crush
+Angry Birds
+Pokémon GO
+Wordle
+Among Us
+Clash of Clans
+Fruit Ninja
+Flappy Bird
+Subway Surfers
+Temple Run
+Words with Friends
+Roblox
+Calculator
+Flashlight
+Camera
+Calendar
+Alarm clock
+Weather
+Voicemail
+App Store
+Find My iPhone
+`),
+
+deck('xmasmovies', '🎅', 'Christmas Movies', `
+Home Alone
+Home Alone 2: Lost in New York
+Elf
+Die Hard
+The Santa Clause
+A Christmas Story
+National Lampoon's Christmas Vacation
+It's a Wonderful Life
+Miracle on 34th Street
+White Christmas
+Holiday Inn
+How the Grinch Stole Christmas
+A Charlie Brown Christmas
+Rudolph the Red-Nosed Reindeer
+Frosty the Snowman
+Santa Claus Is Comin' to Town
+The Year Without a Santa Claus
+The Polar Express
+The Nightmare Before Christmas
+The Muppet Christmas Carol
+Mickey's Christmas Carol
+A Christmas Carol
+Scrooged
+Gremlins
+Jingle All the Way
+Love Actually
+The Holiday
+Bad Santa
+Fred Claus
+Four Christmases
+Christmas with the Kranks
+Deck the Halls
+Jack Frost
+Ernest Saves Christmas
+The Family Stone
+Arthur Christmas
+Klaus
+Krampus
+Violent Night
+Red One
+Black Christmas
+Last Christmas
+The Christmas Chronicles
+The Princess Switch
+A Christmas Prince
+Hot Frosty
+Falling for Christmas
+Happiest Season
+Office Christmas Party
+A Bad Moms Christmas
+Noelle
+Spirited
+Prancer
+The Holdovers
+The Snowman
+`),
+
+// notInMix keeps a category out of Mix of Everything.
+{ notInMix: true, ...deck('cancelled', '🚫', 'Cancelled Celebrities', `
+Kanye West
+Mel Gibson
+Will Smith
+Ellen DeGeneres
+J.K. Rowling
+Roseanne Barr
+Harvey Weinstein
+Bill Cosby
+R. Kelly
+Diddy
+Kevin Spacey
+Louis C.K.
+Logan Paul
+James Charles
+Jeffree Star
+Shane Dawson
+PewDiePie
+Colleen Ballinger
+Paula Deen
+Martha Stewart
+Tiger Woods
+Lance Armstrong
+O.J. Simpson
+Pete Rose
+Tonya Harding
+Don Cherry
+Jian Ghomeshi
+Buffy Sainte-Marie
+Johnny Depp
+Amber Heard
+Armie Hammer
+Shia LaBeouf
+Ezra Miller
+Jonathan Majors
+Chris Brown
+Morgan Wallen
+Lizzo
+Doja Cat
+Marilyn Manson
+Michael Jackson
+Milli Vanilli
+Gina Carano
+Dave Chappelle
+Joe Rogan
+Russell Brand
+Elon Musk
+Andrew Tate
+Jared Fogle
+Lori Loughlin
+Elizabeth Holmes
+Sam Bankman-Fried
+Martin Shkreli
+Prince Andrew
+Charlie Sheen
+Hulk Hogan
+Michael Richards
+Matt Lauer
+Piers Morgan
+Megyn Kelly
+Tucker Carlson
+Chrissy Teigen
+Woody Allen
+Roman Polanski
+Kyrie Irving
+Bill Clinton
+Richard Nixon
+`) },
+
+deck('villains', '😈', 'Cartoon Villains', `
+The Joker
+Scar
+Ursula
+Jafar
+Maleficent
+Cruella de Vil
+Captain Hook
+Gaston
+Hades
+The Evil Queen
+The Queen of Hearts
+Lady Tremaine
+Mother Gothel
+Dr. Facilier
+Shere Khan
+Yzma
+Governor Ratcliffe
+Prince Hans
+Lord Farquaad
+Shrek's Fairy Godmother
+Syndrome
+Lotso
+Sid from Toy Story
+Randall from Monsters Inc.
+Megamind
+Gru
+Vector
+Mr. Burns
+Sideshow Bob
+Plankton
+Dr. Doofenshmirtz
+Team Rocket
+Mojo Jojo
+HIM from The Powerpuff Girls
+Skeletor
+Megatron
+Starscream
+Shredder
+Krang
+Cobra Commander
+Mumm-Ra
+Gargamel
+Dr. Claw
+Dick Dastardly
+Muttley
+Boris and Natasha
+Elmer Fudd
+Yosemite Sam
+Marvin the Martian
+Wile E. Coyote
+Bluto
+The Grinch
+Oogie Boogie
+Shego
+Dr. Drakken
+Fire Lord Ozai
+Azula
+Frieza
+Eric Cartman
+Stewie Griffin
+Bill Cipher
+Lex Luthor
+Harley Quinn
+Swiper
+Angelica Pickles
+`),
+
+deck('fortnite', '🎮', 'Fortnite Characters', `
+Peely
+Jonesy
+Fishstick
+Midas
+Meowscles
+Drift
+Raven
+Cuddle Team Leader
+Brite Bomber
+Skull Trooper
+Black Knight
+The Ice King
+John Wick
+Thanos
+Iron Man
+Thor
+Wolverine
+Deadpool
+Spider-Man
+Captain America
+Black Panther
+Black Widow
+Star-Lord
+Venom
+Doctor Strange
+Doctor Doom
+Batman
+The Joker
+Harley Quinn
+Catwoman
+Superman
+Aquaman
+Wonder Woman
+The Flash
+The Mandalorian
+Grogu
+Darth Vader
+Rey
+Kylo Ren
+Luke Skywalker
+Princess Leia
+Han Solo
+Boba Fett
+Obi-Wan Kenobi
+Stormtrooper
+Master Chief
+Kratos
+Lara Croft
+Ryu
+Chun-Li
+Geralt of Rivia
+Goku
+Vegeta
+Naruto
+Rick Sanchez
+Morty
+Peter Griffin
+Bender
+Optimus Prime
+Megatron
+Ninja Turtles
+Shredder
+Xenomorph
+Predator
+The Terminator
+Indiana Jones
+Michael Myers
+Jack Skellington
+Godzilla
+Snoop Dogg
+Eminem
+Ariana Grande
+Travis Scott
+Marshmello
+LeBron James
+Neymar
+The Rock
+John Cena
+Billie Eilish
+Lady Gaga
+Hatsune Miku
+Jinx
+Cruella de Vil
+Captain Hook
+Maleficent
+`),
+
+deck('superheroes', '🦸', 'Superheroes', `
+Superman
+Batman
+Robin
+Wonder Woman
+The Flash
+Aquaman
+Green Lantern
+Green Arrow
+Cyborg
+Batgirl
+Supergirl
+Shazam
+Martian Manhunter
+Nightwing
+Blue Beetle
+Catwoman
+Swamp Thing
+Raven
+Starfire
+Beast Boy
+Spider-Man
+Iron Man
+Captain America
+Thor
+The Hulk
+She-Hulk
+Black Widow
+Hawkeye
+Black Panther
+Doctor Strange
+Scarlet Witch
+Vision
+Ant-Man
+The Wasp
+Captain Marvel
+Ms. Marvel
+Falcon
+Winter Soldier
+War Machine
+Star-Lord
+Gamora
+Drax
+Rocket Raccoon
+Groot
+Wolverine
+Professor X
+Cyclops
+Storm
+Jean Grey
+Rogue
+Gambit
+Nightcrawler
+Beast
+Iceman
+Deadpool
+Daredevil
+Luke Cage
+Jessica Jones
+The Punisher
+Ghost Rider
+Moon Knight
+Silver Surfer
+Mr. Fantastic
+Invisible Woman
+The Human Torch
+The Thing
+Blade
+Shang-Chi
+Hellboy
+Spawn
+The Tick
+Kick-Ass
+Mr. Incredible
+Elastigirl
+Frozone
+Captain Underpants
+Homelander
+Invincible
+The Green Hornet
+`),
+
 ];
