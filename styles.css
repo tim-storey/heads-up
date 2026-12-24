@@ -1,0 +1,75 @@
+:root {
+  --sun: #ffc93c; --ink: #1d1a2b; --card: #fffaf0; --right: #08733d; --pass: #c2371c;
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  color: var(--ink); background: var(--sun);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: var(--sun); touch-action: manipulation; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+#app {
+  max-width: 640px; margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+           calc(28px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+h1 { font-size: 2.5rem; line-height: 1; font-weight: 900; letter-spacing: -.02em; margin: 8px 0; overflow-wrap: anywhere; }
+p { line-height: 1.45; margin: 0 0 16px; }
+.lede { margin-bottom: 24px; }
+
+.decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+.deck {
+  background: var(--card); border-radius: 18px; padding: 14px; min-height: 132px; min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+}
+.deck:active, .main:active { transform: scale(.97); }
+.deck .emoji { font-size: 2.1rem; line-height: 1.1; }
+.deck b { margin-top: auto; font-size: 1.1rem; line-height: 1.15; overflow-wrap: anywhere; }
+.deck small { font-size: .88rem; margin-top: 3px; }
+.deck.add { background: none; border: 3px dashed var(--ink); }
+
+.back { padding: 10px 0; min-height: 44px; font-weight: 700; }
+.huge { font-size: 4.5rem; line-height: 1.1; }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+legend, label { font-weight: 700; display: block; padding: 0; margin-bottom: 7px; }
+.seg { display: flex; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; }
+.seg button { flex: 1; min-height: 44px; border-radius: 11px; font-weight: 700; }
+.seg [aria-pressed=true] { background: var(--ink); color: var(--card); }
+.main { width: 100%; min-height: 60px; border-radius: 18px; background: var(--ink); color: var(--card); font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+.sub { width: 100%; min-height: 48px; margin-top: 8px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.danger { color: #97210a; }
+input, textarea { width: 100%; font-size: 1.05rem; background: var(--card); border: 0; border-radius: 14px; padding: 13px; margin-bottom: 18px; }
+textarea { min-height: 240px; line-height: 1.5; resize: vertical; }
+.row { display: grid; grid-template-columns: 1fr 84px; gap: 12px; }
+.row input { min-width: 0; }
+.notice { background: var(--card); border-radius: 14px; padding: 12px 14px; }
+
+.results { list-style: none; padding: 0; margin: 0 0 20px; background: var(--card); border-radius: 18px; overflow: hidden; }
+.results li + li { border-top: 1px solid #1d1a2b22; }
+.results button { width: 100%; min-height: 50px; padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: left; font-weight: 700; }
+.results span { overflow-wrap: anywhere; }
+.results em { font-style: normal; flex: none; color: var(--right); }
+.results .no em { color: var(--pass); }
+
+/* Game stage: always laid out landscape; app.js rotates it if the phone is locked to portrait. */
+body.playing { overflow: hidden; }
+body.playing #app { visibility: hidden; position: fixed; }
+#stage {
+  position: fixed; left: 50%; top: 50%; background: var(--sun);
+  display: flex; flex-direction: column; user-select: none; -webkit-user-select: none; text-align: center;
+  padding: 14px max(48px, env(safe-area-inset-left), env(safe-area-inset-right), env(safe-area-inset-top), env(safe-area-inset-bottom)) 22px;
+}
+body.right, body.right #stage { background: var(--right); color: #fff; }
+body.pass, body.pass #stage { background: var(--pass); color: #fff; }
+#bar { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; min-height: 44px; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+#clock { text-align: left; }
+#quit { justify-self: end; width: 44px; height: 44px; font-size: 1.2rem; z-index: 2; }
+#face { flex: 1; min-height: 0; display: flex; align-items: center; }
+#big { width: 100%; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+#small { margin: 0; font-size: 1.1rem; font-weight: 700; }
+#taps { display: flex; gap: 14px; margin-top: 8px; }
+#taps button { flex: 1; min-height: 60px; border-radius: 16px; color: #fff; font-size: 1.2rem; font-weight: 800; background: var(--pass); }
+#taps #tapRight { background: var(--right); }

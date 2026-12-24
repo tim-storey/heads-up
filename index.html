@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Your Head</title>
+<meta name="description" content="Hold the phone to your forehead and guess the word from your friends' clues.">
+<meta name="theme-color" content="#ffc93c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="On Your Head">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app"></main>
+
+<div id="stage" hidden>
+  <div id="bar"><span id="clock"></span><span id="score"></span><button id="quit" aria-label="End round">✕</button></div>
+  <div id="face"><div id="big"></div></div>
+  <p id="small"></p>
+  <div id="taps" hidden><button id="tapPass">Pass</button><button id="tapRight">Correct</button></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
